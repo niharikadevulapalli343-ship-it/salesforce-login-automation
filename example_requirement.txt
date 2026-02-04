@@ -1,0 +1,7 @@
+User Registration Feature:
+- User should be able to register with email, password, and confirm password
+- Email must be unique and valid format
+- Password must be at least 8 characters with at least 1 uppercase, 1 lowercase, 1 number, and 1 special character
+- Confirm password must match password
+- User should receive a verification email after registration
+- After verification, user should be able to login

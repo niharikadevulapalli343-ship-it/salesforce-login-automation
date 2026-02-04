@@ -1,0 +1,34 @@
+# Compiled class files
+target/
+*.class
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# Build tools
+*.zip
+jdk-*/
+apache-maven-*/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Maven
+.mvn/
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# Dependencies (should be downloaded)
+node_modules/
+
+# Test outputs
+test-output/

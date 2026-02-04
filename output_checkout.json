@@ -1,0 +1,100 @@
+[
+  {
+    "id": "TC001",
+    "title": "Successful checkout with valid credit card",
+    "description": "Verify user can complete checkout with a valid credit card",
+    "preconditions": "User has a valid credit card, user has items in cart, user is logged in",
+    "steps": [
+      "Go to cart page",
+      "Click checkout",
+      "Enter shipping address",
+      "Apply discount code if available",
+      "Enter credit card details",
+      "Click pay now"
+    ],
+    "expected_result": "Order is placed successfully, payment is processed, and order confirmation is displayed",
+    "priority": "High",
+    "test_type": "Functional"
+  },
+  {
+    "id": "TC002",
+    "title": "Checkout with invalid discount code",
+    "description": "Verify system handles invalid discount code",
+    "preconditions": "User has items in cart, user is logged in",
+    "steps": [
+      "Go to cart page",
+      "Click checkout",
+      "Enter shipping address",
+      "Apply an invalid discount code",
+      "Enter credit card details",
+      "Click pay now"
+    ],
+    "expected_result": "Error message is displayed indicating invalid discount code, and order is not placed",
+    "priority": "Medium",
+    "test_type": "Negative"
+  },
+  {
+    "id": "TC003",
+    "title": "Checkout with expired credit card",
+    "description": "Verify system handles expired credit card",
+    "preconditions": "User has items in cart, user is logged in, user has an expired credit card",
+    "steps": [
+      "Go to cart page",
+      "Click checkout",
+      "Enter shipping address",
+      "Enter expired credit card details",
+      "Click pay now"
+    ],
+    "expected_result": "Error message is displayed indicating credit card is expired, and order is not placed",
+    "priority": "Medium",
+    "test_type": "Negative"
+  },
+  {
+    "id": "TC004",
+    "title": "Checkout with insufficient funds",
+    "description": "Verify system handles insufficient funds",
+    "preconditions": "User has items in cart, user is logged in, user has a credit card with insufficient funds",
+    "steps": [
+      "Go to cart page",
+      "Click checkout",
+      "Enter shipping address",
+      "Enter credit card details",
+      "Click pay now"
+    ],
+    "expected_result": "Error message is displayed indicating insufficient funds, and order is not placed",
+    "priority": "Medium",
+    "test_type": "Negative"
+  },
+  {
+    "id": "TC005",
+    "title": "SQL injection attack on checkout",
+    "description": "Verify system is secure against SQL injection attacks",
+    "preconditions": "User has items in cart, user is logged in",
+    "steps": [
+      "Go to cart page",
+      "Click checkout",
+      "Enter shipping address",
+      "Enter malicious SQL code in any field",
+      "Click pay now"
+    ],
+    "expected_result": "Error message is displayed, and order is not placed, system remains secure",
+    "priority": "High",
+    "test_type": "Security"
+  },
+  {
+    "id": "TC006",
+    "title": "Checkout with special characters in shipping address",
+    "description": "Verify system handles special characters in shipping address",
+    "preconditions": "User has items in cart, user is logged in",
+    "steps": [
+      "Go to cart page",
+      "Click checkout",
+      "Enter shipping address with special characters",
+      "Enter credit card details",
+      "Click pay now"
+    ],
+    "expected_result": "Order is placed successfully, payment is processed, and order confirmation is displayed",
+    "priority": "Low",
+    "test_type": "Boundary"
+  }
+]

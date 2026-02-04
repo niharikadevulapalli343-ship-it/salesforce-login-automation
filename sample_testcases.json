@@ -1,0 +1,80 @@
+[
+  {
+    "id": "TC001",
+    "title": "Successful Login",
+    "description": "Verify user can login with valid credentials",
+    "preconditions": "User account exists and is active",
+    "steps": [
+      "Navigate to login page",
+      "Enter valid email",
+      "Enter valid password",
+      "Click Login button"
+    ],
+    "expected_result": "User is logged in and redirected to dashboard",
+    "priority": "High",
+    "test_type": "Functional"
+  },
+  {
+    "id": "TC002",
+    "title": "Invalid Password",
+    "description": "Verify login fails with invalid password",
+    "preconditions": "User account exists",
+    "steps": [
+      "Navigate to login page",
+      "Enter valid email",
+      "Enter invalid password",
+      "Click Login button"
+    ],
+    "expected_result": "Error message displayed: 'Invalid credentials'",
+    "priority": "High",
+    "test_type": "Negative"
+  },
+  {
+    "id": "TC003",
+    "title": "Empty Password Field",
+    "description": "Verify validation for empty password",
+    "preconditions": "User is on login page",
+    "steps": [
+      "Enter valid email",
+      "Leave password field empty",
+      "Click Login button"
+    ],
+    "expected_result": "Validation error: 'Password is required'",
+    "priority": "Medium",
+    "test_type": "Validation"
+  },
+  {
+    "id": "TC004",
+    "title": "Account Lock After 3 Failed Attempts",
+    "description": "Verify account locks after 3 failed login attempts",
+    "preconditions": "User account exists and is active",
+    "steps": [
+      "Navigate to login page",
+      "Enter valid email",
+      "Enter wrong password (Attempt 1)",
+      "Click Login - verify error",
+      "Enter wrong password again (Attempt 2)",
+      "Click Login - verify error",
+      "Enter wrong password again (Attempt 3)",
+      "Click Login - verify account locked message"
+    ],
+    "expected_result": "Account is locked after 3 failed attempts, message shows lockout duration",
+    "priority": "High",
+    "test_type": "Security"
+  },
+  {
+    "id": "TC005",
+    "title": "SQL Injection Attempt in Password",
+    "description": "Verify SQL injection protection in password field",
+    "preconditions": "User is on login page",
+    "steps": [
+      "Navigate to login page",
+      "Enter valid email",
+      "Enter SQL injection string: ' OR '1'='1",
+      "Click Login button"
+    ],
+    "expected_result": "Login fails, no database error exposed, generic error message shown",
+    "priority": "High",
+    "test_type": "Security"
+  }
+]
